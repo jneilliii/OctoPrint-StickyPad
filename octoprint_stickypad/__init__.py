@@ -23,6 +23,10 @@ class StickypadPlugin(octoprint.plugin.SettingsPlugin,
 		return {'js': ["js/stickypad.js", "js/quill.js"], 'css': ["css/stickypad.css", "css/quill.snow.css"]}
 
 	##~~ TemplatePlugin mixin
+
+	def is_template_autoescapaed(self):
+		return True
+
 	def get_template_configs(self):
 		return [
 			{'type': "general", 'custom_bindings': True},
@@ -30,6 +34,9 @@ class StickypadPlugin(octoprint.plugin.SettingsPlugin,
 		]
 
 	##~~ SimpleApiPlugin mixin
+
+	def is_api_protected(self):
+		return True
 
 	def get_api_commands(self):
 		return {'save_general_note': ["note"], 'save_file_note': ["file_path", "note"]}
